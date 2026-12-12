@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header class="form-header">
+      <h1>Student Registration Form</h1>
+      <p>Web Technology Lab (BCSL504) — Chethan Gowda P, 1BI24CS038, Bangalore Institute of Technology</p>
+      <p>Fields marked <span class="req">*</span> are required</p>
+    </header>
+
+    <form id="regForm" action="submit.php" method="POST" novalidate>
+
+      <fieldset>
+        <legend>Personal Details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fullname">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Chethan Gowda P">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="inline">
+              <label><input type="radio" name="gender" value="Male"> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+            <small class="error" id="genderErr"></small>
+          </div>
+          <div class="field">
+            <label for="usn">USN <span class="req">*</span></label>
+            <input type="text" id="usn" name="usn" placeholder="e.g. 1BI24CS038" maxlength="10">
+            <small class="error"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact Details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10">
+            <small class="error"></small>
+          </div>
+          <div class="field full">
+            <label for="address">Address <span class="req">*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="House no., street, city, PIN"></textarea>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="state">State <span class="req">*</span></label>
+            <select id="state" name="state">
+              <option value="">-- Select State --</option>
+              <option>Karnataka</option>
+              <option>Andhra Pradesh</option>
+              <option>Kerala</option>
+              <option>Maharashtra</option>
+              <option>Tamil Nadu</option>
+              <option>Telangana</option>
+              <option>Other</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="city">City <span class="req">*</span></label>
+            <input type="text" id="city" name="city" placeholder="e.g. Bengaluru">
+            <small class="error"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Academic Details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="branch">Branch <span class="req">*</span></label>
+            <select id="branch" name="branch">
+              <option value="">-- Select Branch --</option>
+              <option>Computer Science &amp; Engineering</option>
+              <option>Information Science &amp; Engineering</option>
+              <option>Electronics &amp; Communication</option>
+              <option>Electrical &amp; Electronics</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="semester">Semester <span class="req">*</span></label>
+            <select id="semester" name="semester">
+              <option value="">-- Select --</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field full">
+            <label>Skills / Interests (select at least one) <span class="req">*</span></label>
+            <div class="inline wrap">
+              <label><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+              <label><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+              <label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+              <label><input type="checkbox" name="skills[]" value="Java"> Java</label>
+              <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
+              <label><input type="checkbox" name="skills[]" value="Database"> Database</label>
+            </div>
+            <small class="error" id="skillsErr"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Account</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="password">Password <span class="req">*</span></label>
+            <input type="password" id="password" name="password" placeholder="Min 8 chars, 1 number">
+            <div class="strength"><div id="strengthBar"></div></div>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="cpassword">Confirm Password <span class="req">*</span></label>
+            <input type="password" id="cpassword" name="cpassword">
+            <small class="error"></small>
+          </div>
+          <div class="field full">
+            <label class="check"><input type="checkbox" id="terms" name="terms" value="yes"> I declare that the above information is true. <span class="req">*</span></label>
+            <small class="error" id="termsErr"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset" class="btn btn-light">Reset</button>
+        <button type="submit" class="btn">Register</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/validate.js"></script>
+</body>
+</html>
